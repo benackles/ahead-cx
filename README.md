@@ -26,6 +26,21 @@ public/logos/               # Ahead lockups + mark, Pinched, BIRDIE Reserve
 licenses/                   # OFL texts for Space Grotesk, Inter, Crimson Pro
 ```
 
+## Deployment
+
+Live at **https://ahead-cx.netlify.app** (Netlify project `ahead-cx`).
+
+Continuous deployment is wired: a push to `main` on
+[benackles/ahead-cx](https://github.com/benackles/ahead-cx) builds and goes live.
+Build settings come from `netlify.toml` (`npm run build` to `dist`, Node 22).
+
+The custom domain `ahead.cx` is **not** pointed at Netlify yet — `SITE_URL` in
+`src/config.ts` already says `https://ahead.cx`, so the canonical and OG URLs will
+be right once DNS moves, but today they point somewhere that isn't this site.
+
+Note this repo is **nested inside** the `~/Sites` repo (remote `benackles/bug-repro`),
+which only ever sees this folder as untracked. Nothing passes between the two.
+
 ## Design rules
 
 Tokens live in `src/styles/global.css` under `@theme`, mirroring `src/ahead-tokens.json`.
