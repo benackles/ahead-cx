@@ -34,9 +34,34 @@ Continuous deployment is wired: a push to `main` on
 [benackles/ahead-cx](https://github.com/benackles/ahead-cx) builds and goes live.
 Build settings come from `netlify.toml` (`npm run build` to `dist`, Node 22).
 
-The custom domain `ahead.cx` is **not** pointed at Netlify yet — `SITE_URL` in
-`src/config.ts` already says `https://ahead.cx`, so the canonical and OG URLs will
-be right once DNS moves, but today they point somewhere that isn't this site.
+### Custom domain
+
+`ahead.cx` is registered at Namecheap and uses Namecheap BasicDNS
+(`dns1`/`dns2.registrar-servers.com`). **Google Workspace email is live on the
+domain** (`MX 1 smtp.google.com`, plus a Google SPF record), so the nameservers
+stay at Namecheap and Netlify DNS is deliberately not used — moving nameservers
+would take the MX records with them and break mail.
+
+On Netlify the domains are already set: `ahead.cx` is the primary custom domain
+and `www.ahead.cx` is an alias, so Netlify redirects `www` to the apex on its own.
+
+What remains is one DNS change at Namecheap, replacing the parking records:
+
+| Type  | Host | Value                              |
+| ----- | ---- | ---------------------------------- |
+| ALIAS | `@`  | `apex-loadbalancer.netlify.com`    |
+| CNAME | `www`| `ahead-cx.netlify.app`             |
+
+Namecheap BasicDNS supports `ALIAS` at the apex, which is preferable because it
+follows Netlify's load balancer. Where only an `A` record is possible, use
+`75.2.60.5`. Delete the parking records (`A @ 162.255.119.220` and
+`CNAME www parkingpage.namecheap.com`). **Leave the `MX` and SPF `TXT` records
+untouched.**
+
+Once DNS resolves, Netlify issues the Let's Encrypt certificate automatically;
+then turn on "Force HTTPS". `SITE_URL` in `src/config.ts` already says
+`https://ahead.cx`, so the canonical and OG URLs become correct at that point —
+until then they point somewhere that isn't this site.
 
 Note this repo is **nested inside** the `~/Sites` repo (remote `benackles/bug-repro`),
 which only ever sees this folder as untracked. Nothing passes between the two.
