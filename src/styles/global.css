@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Fonts — self-hosted woff2 (SIL Open Font License, texts in /licenses)
+   Space Grotesk 500/700 — display & headings
+   Inter 400/500          — body & UI
+   Crimson Pro 600        — the Pinched card headline ONLY
+   --------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/crimson-pro-latin-600-normal.woff2") format("woff2");
+}
+
+/* ---------------------------------------------------------------------------
+   Theme tokens — source of truth: design/ahead-tokens.json
+   Corporate collection only. Product colors live in the product cards.
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Brand colors */
+  --color-black-pepper: #252d27;
+  --color-house-cream: #faf9f4;
+  --color-kitchen-sage: #69785d;
+  --color-table-linen: #f0ebe3;
+  --color-sage-wash: #e5e9de;
+
+  /* Semantic aliases */
+  --color-ink: var(--color-black-pepper);
+  --color-surface: var(--color-house-cream);
+  --color-surface-warm: var(--color-table-linen);
+  --color-surface-cool: var(--color-sage-wash);
+  --color-accent: var(--color-kitchen-sage);
+  --color-hairline: var(--color-sage-wash);
+
+  /* Families */
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-serif-accent: "Crimson Pro", Georgia, serif;
+
+  /* Ahead is square-cornered: no element uses a radius. */
+  --radius-none: 0px;
+
+  /* Layout */
+  --spacing-content: 1280px;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-house-cream);
+    color: var(--color-black-pepper);
+    font-family: var(--font-body);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header height — anchored sections clear the sticky header. */
+  :target,
+  [id] {
+    scroll-margin-top: 72px;
+  }
+  @media (min-width: 768px) {
+    [id] {
+      scroll-margin-top: 89px;
+    }
+  }
+
+  /* No motion is specced; keep it that way. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Radius 0 everywhere, no shadows, no gradients. */
+  * {
+    border-radius: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-kitchen-sage);
+    outline-offset: 2px;
+  }
+
+  img {
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+   --------------------------------------------------------------------------- */
+@utility eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  line-height: 1.45;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Content shell: 1280px max, 20px side padding, 80px from the md breakpoint. */
+@utility shell {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  box-sizing: border-box;
+  @media (min-width: 768px) {
+    padding-inline: 80px;
+  }
+}

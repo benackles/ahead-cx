@@ -1,0 +1,48 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+import Pillar from "./Pillar.astro";
+---
+
+<section id="about" class="border-t border-sage-wash">
+  <div
+    class="shell flex flex-col gap-4 pt-14 pb-0 md:flex-row md:flex-wrap md:gap-x-[100px] md:gap-y-16 md:py-24"
+  >
+    <div class="flex flex-col gap-4 md:flex-1 md:basis-[360px]">
+      <SectionLabel>01 / About</SectionLabel>
+      <h2
+        class="m-0 font-display text-[32px] font-medium leading-[1.15] tracking-[-0.02em] md:text-[40px]"
+      >
+        For the love of food.
+      </h2>
+    </div>
+
+    <div
+      class="flex flex-col gap-4 text-[16px] leading-[1.55] md:flex-1 md:basis-[560px] md:gap-5 md:text-[17px]"
+    >
+      <p class="m-0">
+        Ahead is an independent food technology company building thoughtfully
+        designed software for the way we prepare, serve, and enjoy food.
+      </p>
+      <p class="m-0">
+        From making good meals at home to delivering exceptional hospitality in
+        restaurants, we believe a little planning makes a big difference.
+      </p>
+    </div>
+  </div>
+
+  <div
+    class="shell mt-4 grid grid-cols-1 gap-6 pb-14 md:mt-0 md:grid-cols-3 md:gap-10 md:pb-24"
+  >
+    <Pillar number="01" title="Thoughtfulness">
+      Better experiences begin with thinking ahead. Technology should remove
+      friction, not introduce it.
+    </Pillar>
+    <Pillar number="02" title="Hospitality">
+      People come first, at home or in a restaurant. Good food experiences
+      should be within everyone&rsquo;s reach.
+    </Pillar>
+    <Pillar number="03" title="Resourcefulness">
+      Make more of the time, money, and resources available.
+    </Pillar>
+  </div>
+</section>

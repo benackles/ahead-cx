@@ -1,0 +1,44 @@
+---
+/**
+ * Header. Desktop: lockup + right-aligned anchor nav.
+ * Mobile: logo only — no nav, no hamburger (explicit decision: single-page site).
+ */
+---
+
+<header class="sticky top-0 z-10 border-b border-sage-wash bg-house-cream">
+  <div
+    class="shell flex flex-wrap items-center justify-between gap-6 py-4 md:py-6"
+  >
+    <a
+      href="#top"
+      aria-label="Ahead home"
+      class="flex min-h-11 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kitchen-sage"
+    >
+      <img
+        src="/logos/ahead-lockup-primary.svg"
+        alt="Ahead"
+        width="152"
+        height="40"
+        class="h-8 w-auto md:h-10"
+      />
+    </a>
+
+    <nav aria-label="Primary" class="hidden gap-8 text-[16px] font-medium md:flex">
+      <a
+        href="#about"
+        class="no-underline hover:text-kitchen-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kitchen-sage"
+        >About</a
+      >
+      <a
+        href="#products"
+        class="no-underline hover:text-kitchen-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kitchen-sage"
+        >Products</a
+      >
+      <a
+        href="#contact"
+        class="no-underline hover:text-kitchen-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kitchen-sage"
+        >Contact</a
+      >
+    </nav>
+  </div>
+</header>

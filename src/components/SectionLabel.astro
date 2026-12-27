@@ -1,0 +1,16 @@
+---
+/** Section label, e.g. "01 / About". Space Grotesk 500, 20px mobile / 25px desktop. */
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+---
+
+<p
+  class:list={[
+    "m-0 font-display text-[20px] font-medium md:text-[25px]",
+    className,
+  ]}
+>
+  <slot />
+</p>

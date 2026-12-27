@@ -1,0 +1,50 @@
+---
+/**
+ * Button — always an <a>. 48px min-height, radius 0, visible focus ring.
+ *
+ * variants:
+ *   primary      Black Pepper fill / House Cream text  (on light surfaces)
+ *   outline-light  House Cream border + text            (on Black Pepper)
+ *   outline-lime   Birdie Lime border + text            (on Fairway Green)
+ *   espresso       Espresso fill / Warm Cream text      (on the Pinched card)
+ */
+interface Props {
+  href: string;
+  variant?: "primary" | "outline-light" | "outline-lime" | "espresso";
+  external?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  external = false,
+  class: className = "",
+} = Astro.props;
+
+const base =
+  "inline-flex w-full items-center justify-center md:w-auto md:justify-start " +
+  "min-h-12 box-border px-6 text-[15px] font-medium no-underline " +
+  "transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2";
+
+const variants: Record<string, string> = {
+  primary: "bg-black-pepper text-house-cream focus-visible:outline-kitchen-sage",
+  "outline-light":
+    "border border-house-cream text-house-cream focus-visible:outline-house-cream",
+  "outline-lime":
+    "border border-[#D6FA73] text-[#D6FA73] focus-visible:outline-[#D6FA73]",
+  espresso: "bg-[#1C1208] text-[#FFFAF6] focus-visible:outline-[#1C1208]",
+};
+
+const rel = external ? "noopener" : undefined;
+const target = external ? "_blank" : undefined;
+---
+
+<a
+  href={href}
+  target={target}
+  rel={rel}
+  class:list={[base, variants[variant], className]}
+>
+  <slot />
+</a>

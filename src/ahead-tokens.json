@@ -1,0 +1,97 @@
+{
+  "name": "Ahead Design System",
+  "version": 1,
+  "meta": {
+    "source": "figma-file",
+    "file": "Ahead Brand Guidelines.fig (exported 2026-12-02) + Ahead_Brand_Guidelines.md v1.0",
+    "collection": "Ahead — Brand colors",
+    "synced": "2026-12-02"
+  },
+  "color": {
+    "note": "One corporate collection, one mode. Neutrals lead; Kitchen Sage is a restrained accent. Product colors (Pinched, BIRDIE) are not part of this collection.",
+    "themes": [{ "id": "light", "name": "House Cream" }],
+    "tokens": [
+      { "name": "black-pepper", "value": "#252d27", "usage": "Brand color for wordmarks and typography. 13.4:1 on house-cream, 11.9:1 on table-linen, 11.5:1 on sage-wash. Called Forest Charcoal in the v1.0 markdown draft." },
+      { "name": "house-cream", "value": "#faf9f4", "usage": "Primary corporate background, and the ink of the reverse wordmark on black-pepper (13.4:1)." },
+      { "name": "kitchen-sage", "value": "#69785d", "usage": "Restrained accent: the logo's heart-shaped steam, the wordmark's period, small rules. 4.48:1 on house-cream, a hair under 4.5:1, so set text in it only at 24px+ (or 19px+ bold); 3.0:1 on black-pepper, for marks only, never text. Not a dominant brand field. Called Quiet Sage in the v1.0 markdown draft." },
+      { "name": "table-linen", "value": "#f0ebe3", "usage": "Warm surface: secondary logo tiles, quiet panels. Black-pepper text only (11.9:1). Called Soft Linen in the v1.0 markdown draft." },
+      { "name": "sage-wash", "value": "#e5e9de", "usage": "Cool surface: guidance callouts, standalone-mark tile; also the 1px hairline around logo displays and the footer divider. Black-pepper text only (11.5:1). Called Pale Sage in the v1.0 markdown draft." },
+      { "name": "ink", "value": "{black-pepper}", "usage": "Default text, icon and wordmark color on surface, surface-warm and surface-cool." },
+      { "name": "surface", "value": "{house-cream}", "usage": "Page background for corporate pages, documents and banners." },
+      { "name": "surface-warm", "value": "{table-linen}", "usage": "Warm panels and tiles set on surface." },
+      { "name": "surface-cool", "value": "{sage-wash}", "usage": "Cool panels and callouts set on surface." },
+      { "name": "accent", "value": "{kitchen-sage}", "usage": "Accent marks: steam, period, small rules, active-nav underline. Not body text (4.48:1 on surface)." },
+      { "name": "hairline", "value": "{sage-wash}", "usage": "1px borders around logo displays and section dividers on surface. Decorative only (1.2:1): never the sole boundary of a control." },
+      { "name": "inverse", "value": "{black-pepper}", "usage": "Reverse ground for the reverse lockup and primary buttons." },
+      { "name": "on-inverse", "value": "{house-cream}", "usage": "Text and wordmark on inverse (13.4:1)." },
+      { "name": "focus", "value": "{black-pepper}", "usage": "2px solid focus ring with a 2px offset; 13.4:1 on surface, 11.5:1 or better on every other surface." }
+    ]
+  },
+  "type": {
+    "fonts": [
+      { "family": "Space Grotesk", "file": "fonts/space-grotesk-latin-500-normal.woff2", "weight": "500", "style": "normal" },
+      { "family": "Space Grotesk", "file": "fonts/space-grotesk-latin-700-normal.woff2", "weight": "700", "style": "normal" },
+      { "family": "Inter", "file": "fonts/inter-latin-400-normal.woff2", "weight": "400", "style": "normal" },
+      { "family": "Inter", "file": "fonts/inter-latin-500-normal.woff2", "weight": "500", "style": "normal" }
+    ],
+    "families": {
+      "display": "\"Space Grotesk\", \"Helvetica Neue\", Arial, sans-serif",
+      "body": "Inter, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "groups": [
+      {
+        "name": "Display",
+        "family": "display",
+        "styles": [
+          { "name": "display-hero", "fontSize": "76px", "lineHeight": 1.05, "fontWeight": 700, "letterSpacing": "-0.04em", "sample": "Eat in. Eat out. Plan ahead.", "usage": "Hero headlines and document titles. Sentence case, short lines; break the tagline one sentence per line." },
+          { "name": "statement", "fontSize": "30px", "lineHeight": 1.45, "fontWeight": 500, "sample": "For the love of food.", "usage": "Taglines and positioning statements set as text." },
+          { "name": "section-title", "fontSize": "25px", "lineHeight": 1.45, "fontWeight": 500, "sample": "02 / Color palette", "usage": "Section headings, prefixed with a two-digit number and a slash." },
+          { "name": "banner-tagline", "fontSize": "20px", "lineHeight": 1.2, "fontWeight": 500, "sample": "Eat in. Eat out. Plan ahead.", "usage": "Tagline beside the logo in banners and social headers." }
+        ]
+      },
+      {
+        "name": "Text",
+        "family": "body",
+        "styles": [
+          { "name": "lead", "fontSize": "17px", "lineHeight": 1.45, "fontWeight": 400, "sample": "Independent food technology, thoughtfully designed.", "usage": "Introductory paragraph under a hero or document title." },
+          { "name": "label-lg", "fontSize": "16px", "lineHeight": 1.45, "fontWeight": 500, "sample": "Black Pepper", "usage": "Names on swatches and cards; navigation links." },
+          { "name": "body", "fontSize": "15px", "lineHeight": 1.45, "fontWeight": 400, "sample": "Kitchen warmth, fresh ingredients, a welcoming table.", "usage": "Default body copy and section descriptions." },
+          { "name": "body-sm", "fontSize": "14px", "lineHeight": 1.45, "fontWeight": 400, "sample": "Use Black Pepper for reading text on light surfaces.", "usage": "Callouts, hex values, dense supporting copy." },
+          { "name": "label", "fontSize": "14px", "lineHeight": 1.4, "fontWeight": 500, "sample": "Primary mark + wordmark", "usage": "Captions that name an example; buttons." },
+          { "name": "caption", "fontSize": "13px", "lineHeight": 1.45, "fontWeight": 400, "sample": "Ahead Customer Experience, LLC", "usage": "Roles under swatches, legal lines, footnotes." },
+          { "name": "eyebrow", "fontSize": "12px", "lineHeight": 1.45, "fontWeight": 500, "letterSpacing": "1.6px", "sample": "INDEPENDENT FOOD TECHNOLOGY", "usage": "Uppercase kicker above a hero and in mastheads. Always set uppercase." },
+          { "name": "overline", "fontSize": "11px", "lineHeight": 1.45, "fontWeight": 500, "letterSpacing": "1.1px", "sample": "LIGHT CORPORATE ENDORSEMENT", "usage": "Uppercase labels over footer and status notes. Always set uppercase." },
+          { "name": "descriptor", "fontSize": "9px", "lineHeight": 1.4, "fontWeight": 400, "letterSpacing": "1.6px", "sample": "CUSTOMER EXPERIENCE", "usage": "Only the CUSTOMER EXPERIENCE line of the corporate lockup. Never for reading text." }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "note": "Values from the Figma auto-layout. No 4px grid is implied; use the steps as given.",
+    "tokens": [
+      { "name": "space-2", "value": "2px", "usage": "Wordmark to descriptor in secondary lockups." },
+      { "name": "space-8", "value": "8px", "usage": "Mark to wordmark at small (64px) logo sizes." },
+      { "name": "space-10", "value": "10px", "usage": "Mark to wordmark column in secondary lockups; label to statement." },
+      { "name": "space-12", "value": "12px", "usage": "Stacked text inside a swatch or card; inline gap in callouts." },
+      { "name": "space-16", "value": "16px", "usage": "Mark to wordmark in the primary lockup; display tile to its caption; callout vertical padding." },
+      { "name": "space-20", "value": "20px", "usage": "Heading to content inside a section; callout horizontal padding." },
+      { "name": "space-24", "value": "24px", "usage": "Gutter between cards, tiles and swatches in a row." },
+      { "name": "space-48", "value": "48px", "usage": "Gap between page sections." },
+      { "name": "space-56", "value": "56px", "usage": "Page bottom padding." },
+      { "name": "space-64", "value": "64px", "usage": "Page top padding." },
+      { "name": "space-80", "value": "80px", "usage": "Page side margins at desktop; gap between footer columns." },
+      { "name": "space-100", "value": "100px", "usage": "Gap between a title column and its positioning column in an introduction." }
+    ]
+  },
+  "radius": {
+    "note": "Ahead is square-cornered: no element in the source uses a radius.",
+    "tokens": [
+      { "name": "radius-none", "value": "0px", "usage": "Every tile, swatch, callout, button and image." }
+    ]
+  },
+  "borderWidth": {
+    "tokens": [
+      { "name": "border-hairline", "value": "1px", "usage": "Hairline borders and dividers in hairline color." }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+---
+import Button from "./Button.astro";
+---
+
+<section
+  id="top"
+  class="shell flex flex-col gap-5 pt-14 pb-16 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-16 md:pt-30 md:pb-32"
+>
+  <div class="flex flex-col gap-5 md:flex-1 md:basis-[560px] md:gap-6">
+    <p class="eyebrow">Independent food technology</p>
+    <h1
+      class="m-0 font-display text-[56px] font-bold leading-none tracking-[-0.04em] md:text-[112px]"
+    >
+      Eat in.<br />Eat out.<br />Plan ahead<span class="text-kitchen-sage">.</span>
+    </h1>
+  </div>
+
+  <div
+    class="flex flex-col gap-5 md:max-w-[380px] md:shrink md:grow-0 md:basis-[380px] md:gap-6 md:pb-3"
+  >
+    <p class="m-0 text-[17px] leading-[1.45] md:text-[19px]">
+      Thoughtfully designed software for the way we prepare, serve, and enjoy
+      food.
+    </p>
+    <Button href="#products" variant="primary" class="md:self-start"
+      >Our products</Button
+    >
+  </div>
+</section>

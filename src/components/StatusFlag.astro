@@ -1,0 +1,25 @@
+---
+/**
+ * StatusFlag — a quiet text label, not a filled badge.
+ * Transparent background, 1px border, radius 0. Plain text, not interactive.
+ */
+interface Props {
+  tone?: "light" | "dark";
+}
+const { tone = "light" } = Astro.props;
+
+// light = on the Pinched (Warm Cream) card; dark = on the BIRDIE (Fairway Green) card
+const tones = {
+  light: "border-[rgba(28,18,8,0.30)] text-[rgba(28,18,8,0.72)]",
+  dark: "border-[rgba(214,250,115,0.40)] text-[#D6FA73]",
+};
+---
+
+<span
+  class:list={[
+    "self-start border bg-transparent px-2 py-[3px] text-[11px] font-medium uppercase tracking-[1.1px]",
+    tones[tone],
+  ]}
+>
+  <slot />
+</span>
