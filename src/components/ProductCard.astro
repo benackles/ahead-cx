@@ -14,7 +14,8 @@ interface Props {
   logoHeight: number;
   status: string;
   eyebrow: string;
-  headline: string;
+  /** A string wraps naturally. An array forces one line per item. */
+  headline: string | string[];
   body: string;
   ctaLabel: string;
   ctaHref: string;
@@ -59,6 +60,9 @@ const themes = {
 };
 
 const t = themes[theme];
+
+// Each item becomes its own line; the text still wraps inside a line if narrow.
+const headlineLines = Array.isArray(headline) ? headline : [headline];
 ---
 
 <article
@@ -83,7 +87,9 @@ const t = themes[theme];
     </div>
 
     <p class="eyebrow">{eyebrow}</p>
-    <h3 class:list={["m-0", t.headline]}>{headline}</h3>
+    <h3 class:list={["m-0", t.headline]}>
+      {headlineLines.map((line) => <span class="block">{line} </span>)}
+    </h3>
     <p class="m-0 text-[16px] leading-[1.5] md:text-[17px]">{body}</p>
   </div>
 
