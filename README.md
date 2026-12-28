@@ -78,12 +78,22 @@ Tokens live in `src/styles/global.css` under `@theme`, mirroring `src/ahead-toke
 - Crimson Pro 600 is used in exactly one place: the Pinched card headline.
 - Buttons are always `<a>`, `min-height: 48px`, `box-sizing: border-box`.
 
+## Code conventions
+
+- **Comments in `.astro` templates use `{/* ... */}`, never `<!-- ... -->`.** Astro
+  copies HTML comments into the built page, so they ship to every visitor; the `{/* */}`
+  form is stripped at build. Keep `//` comments in the frontmatter, which never ships.
+  Before converting an existing comment, check its body contains no `*/` — that ends
+  the block early and breaks the build.
+
 ## Open items for Ben
 
 Contact email and LinkedIn URL are now the real values in `src/config.ts`.
 
-1. **Birdie link** — currently points to `#contact`, per the handoff. Revisit once
-   Birdie has a site of its own.
+1. **Birdie CTA** — still points at `#contact`. The agreed target is
+   `https://www.birdiereserve.com/demo` (external, new tab), held back because that
+   host has no DNS yet: neither the apex nor `www` has an A or CNAME record, so the
+   link would fail to resolve rather than 404. Switch it once the host is up.
 2. **Design System brand-book README** still lists the old Pinched line
    ("Good food. Within reach."); should become "Good food at home, for everyone."
 
