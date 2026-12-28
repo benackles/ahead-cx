@@ -65,9 +65,16 @@ const t = themes[theme];
 const headlineLines = Array.isArray(headline) ? headline : [headline];
 ---
 
+{/*
+  basis sets where the two cards stop sitting side by side. At 500px they go
+  two-up from a ~1184px viewport, which is the narrowest the pair can be before
+  a 44px headline line ("Know every guest.", 378px) stops fitting and the
+  headlines break to three ragged lines. Lower it and that band comes back;
+  raise it and the cards stack on wider screens.
+*/}
 <article
   class:list={[
-    "box-border flex flex-col gap-5 p-7 px-6 md:min-h-[460px] md:flex-1 md:basis-[420px] md:justify-between md:gap-12 md:p-12",
+    "box-border flex flex-col gap-5 p-7 px-6 md:min-h-[460px] md:flex-1 md:basis-[500px] md:justify-between md:gap-12 md:p-12",
     t.card,
   ]}
 >
