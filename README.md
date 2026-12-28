@@ -90,11 +90,7 @@ Tokens live in `src/styles/global.css` under `@theme`, mirroring `src/ahead-toke
 
 Contact email and LinkedIn URL are now the real values in `src/config.ts`.
 
-1. **Birdie CTA** — still points at `#contact`. The agreed target is
-   `https://www.birdiereserve.com/demo` (external, new tab), held back because that
-   host has no DNS yet: neither the apex nor `www` has an A or CNAME record, so the
-   link would fail to resolve rather than 404. Switch it once the host is up.
-2. **Design System brand-book README** still lists the old Pinched line
+1. **Design System brand-book README** still lists the old Pinched line
    ("Good food. Within reach."); should become "Good food at home, for everyone."
 
 ## Deliberate deviations from HANDOFF.md
