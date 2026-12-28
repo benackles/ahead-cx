@@ -8,6 +8,18 @@ interface Props {
 }
 
 const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
+
+// Every face the page uses. All five are needed on this single page, and
+// only the first two are discoverable before the inlined CSS is parsed,
+// so the rest are preloaded to keep them off the critical chain's tail.
+// Ordered by when they paint.
+const FONTS = [
+  "space-grotesk-latin-700-normal.woff2",
+  "inter-latin-400-normal.woff2",
+  "crimson-pro-latin-600-normal.woff2",
+  "inter-latin-500-normal.woff2",
+  "space-grotesk-latin-500-normal.woff2",
+];
 ---
 
 <!doctype html>
@@ -19,10 +31,10 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
     <meta name="description" content={description} />
     <link rel="canonical" href={SITE_URL} />
 
-    <!-- Favicon from the Ahead mark -->
+    {/* Favicon from the Ahead mark */}
     <link rel="icon" type="image/svg+xml" href="/logos/ahead-mark-primary.svg" />
 
-    <!-- Open Graph basics -->
+    {/* Open Graph basics */}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ahead" />
     <meta property="og:title" content={title} />
@@ -34,21 +46,17 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
 
     <meta name="theme-color" content="#FAF9F4" />
 
-    <!-- Preload the two faces that paint first -->
-    <link
-      rel="preload"
-      href="/fonts/space-grotesk-latin-700-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/inter-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    {
+      FONTS.map((file) => (
+        <link
+          rel="preload"
+          href={`/fonts/${file}`}
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      ))
+    }
   </head>
 
   <body>
