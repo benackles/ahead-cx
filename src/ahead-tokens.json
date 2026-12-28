@@ -8,7 +8,7 @@
     "synced": "2026-12-02"
   },
   "color": {
-    "note": "One corporate collection, one mode. Neutrals lead; Kitchen Sage is a restrained accent. Product colors (Pinched, BIRDIE) are not part of this collection.",
+    "note": "One corporate collection, one mode. Neutrals lead; Kitchen Sage is a restrained accent. Product colors (Pinched, Birdie) are not part of this collection.",
     "themes": [{ "id": "light", "name": "House Cream" }],
     "tokens": [
       { "name": "black-pepper", "value": "#252d27", "usage": "Brand color for wordmarks and typography. 13.4:1 on house-cream, 11.9:1 on table-linen, 11.5:1 on sage-wash. Called Forest Charcoal in the v1.0 markdown draft." },
