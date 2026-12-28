@@ -22,7 +22,7 @@ src/
                             # Contact Footer Button SectionLabel StatusFlag Pillar
   styles/global.css         # @font-face, @theme tokens, base, utilities
 public/fonts/               # self-hosted woff2 (OFL)
-public/logos/               # Ahead lockups + mark, Pinched, BIRDIE Reserve
+public/logos/               # Ahead lockups + mark, Pinched, Birdie Reserve
 licenses/                   # OFL texts for Space Grotesk, Inter, Crimson Pro
 ```
 
@@ -73,7 +73,7 @@ Tokens live in `src/styles/global.css` under `@theme`, mirroring `src/ahead-toke
 - **Radius 0 everywhere. No shadows, no gradients.** Hairlines are 1px `sage-wash`.
 - Kitchen Sage is an accent only: 4.48:1 on House Cream, so text in it must be 24px+.
   On this site it is used for the headline period, the focus ring, and hover states.
-- Product colors (Pinched, BIRDIE) are **not** in the global theme — they are scoped
+- Product colors (Pinched, Birdie) are **not** in the global theme — they are scoped
   to `ProductCard.astro` by design.
 - Crimson Pro 600 is used in exactly one place: the Pinched card headline.
 - Buttons are always `<a>`, `min-height: 48px`, `box-sizing: border-box`.
@@ -82,8 +82,8 @@ Tokens live in `src/styles/global.css` under `@theme`, mirroring `src/ahead-toke
 
 Contact email and LinkedIn URL are now the real values in `src/config.ts`.
 
-1. **BIRDIE link** — currently points to `#contact`, per the handoff. Revisit once
-   BIRDIE has a site of its own.
+1. **Birdie link** — currently points to `#contact`, per the handoff. Revisit once
+   Birdie has a site of its own.
 2. **Design System brand-book README** still lists the old Pinched line
    ("Good food. Within reach."); should become "Good food at home, for everyone."
 
